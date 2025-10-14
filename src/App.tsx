@@ -1,20 +1,26 @@
+import { Filter, Search, Shield, Sparkles, Star, TrendingUp, Zap } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { Sparkles, TrendingUp, Shield, Zap, Star, Search, Filter } from 'lucide-react';
-import { supabase, Celebrity, RateCard, Category } from './lib/supabase';
-import { seedDatabase } from './lib/seed-data';
-import { CelebrityCard } from './components/CelebrityCard';
 import { BookingModal } from './components/BookingModal';
+import { CelebrityCard } from './components/CelebrityCard';
+import { seedDatabase } from './lib/seed-data';
+import { Category, Celebrity, RateCard, supabase } from './lib/supabase';
+import { SUPPORTED_CURRENCIES, SupportedCurrency } from './lib/currency.ts';
+import { useNavigate } from 'react-router-dom';
+import { Navbar } from './components/Navbar';
 
 function App() {
+  const navigate = useNavigate();
   const [celebrities, setCelebrities] = useState<Celebrity[]>([]);
   const [rateCardsMap, setRateCardsMap] = useState<Record<string, RateCard[]>>({});
   const [categories, setCategories] = useState<Category[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [selectedCurrency, setSelectedCurrency] = useState<SupportedCurrency>('USD');
   const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(true);
   const [selectedCelebrity, setSelectedCelebrity] = useState<{
     celebrity: Celebrity;
     rateCards: RateCard[];
+    selectedRateCard?: RateCard;
   } | null>(null);
 
   useEffect(() => {
@@ -54,7 +60,7 @@ function App() {
   const filteredCelebrities = celebrities.filter(celeb => {
     const matchesCategory = selectedCategory === 'all' || celeb.category_id === selectedCategory;
     const matchesSearch = celeb.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                         celeb.bio.toLowerCase().includes(searchQuery.toLowerCase());
+      celeb.bio.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   });
 
@@ -63,10 +69,11 @@ function App() {
     .sort((a, b) => b.trending_score - a.trending_score)
     .slice(0, 3);
 
-  const handleBookNow = (celebrity: Celebrity, _rateCard: RateCard) => {
+  const handleBookNow = (celebrity: Celebrity, rateCard?: RateCard) => {
     setSelectedCelebrity({
       celebrity,
-      rateCards: rateCardsMap[celebrity.id] || []
+      rateCards: rateCardsMap[celebrity.id] || [],
+      selectedRateCard: rateCard,
     });
   };
 
@@ -83,34 +90,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
-      <header className="bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-40 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="bg-gradient-to-br from-blue-600 to-blue-700 p-2 rounded-xl shadow-lg">
-                <Sparkles className="text-white" size={28} />
-              </div>
-              <div>
-                <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
-                  TalentRates
-                </h1>
-                <p className="text-xs text-gray-600">Transparent Celebrity Bookings</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-4">
-              <button className="text-gray-700 hover:text-blue-600 font-medium transition-colors text-sm">
-                For Brands
-              </button>
-              <button className="text-gray-700 hover:text-blue-600 font-medium transition-colors text-sm">
-                For Talent
-              </button>
-              <button className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-6 py-2 rounded-lg font-semibold transition-all duration-200 shadow-md hover:shadow-lg text-sm">
-                Sign Up
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
+      <Navbar selectedCurrency={selectedCurrency} onCurrencyChange={setSelectedCurrency} />
 
       <section className="relative overflow-hidden bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 text-white py-20">
         <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
@@ -131,10 +111,10 @@ function App() {
               The marketplace where brands discover celebrity rates, compare engagement insights, and book authentic collaborations instantly.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
-              <button className="bg-white text-blue-700 px-8 py-4 rounded-xl font-bold text-lg hover:bg-blue-50 transition-all duration-200 shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
+              <button className="bg-white text-blue-700 px-8 py-4 rounded-xl font-bold text-lg hover:bg-blue-50 transition-all duration-200 shadow-xl hover:shadow-2xl transform hover:-translate-y-1" onClick={() => navigate('/brands')}>
                 Explore Talent
               </button>
-              <button className="bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/20 transition-all duration-200">
+              <button className="bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/20 transition-all duration-200" onClick={() => navigate('/auth')}>
                 How It Works
               </button>
             </div>
@@ -190,6 +170,7 @@ function App() {
                   celebrity={celeb}
                   rateCards={rateCardsMap[celeb.id] || []}
                   onBookNow={handleBookNow}
+                  currency={selectedCurrency}
                 />
               ))}
             </div>
@@ -236,6 +217,7 @@ function App() {
               celebrity={celeb}
               rateCards={rateCardsMap[celeb.id] || []}
               onBookNow={handleBookNow}
+              currency={selectedCurrency}
             />
           ))}
         </div>
@@ -255,7 +237,7 @@ function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
-              <div className="flex items-center gap-2 mb-4">
+              <div className="flex items-center gap-2 mb-4 cursor-pointer" onClick={() => navigate('/') }>
                 <div className="bg-blue-600 p-1.5 rounded-lg">
                   <Sparkles className="text-white" size={20} />
                 </div>
@@ -268,25 +250,25 @@ function App() {
             <div>
               <h4 className="font-semibold text-white mb-3">For Brands</h4>
               <ul className="space-y-2 text-sm">
-                <li><a href="#" className="hover:text-white transition-colors">Browse Talent</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Pricing</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Case Studies</a></li>
+                <li><button onClick={() => navigate('/brands')} className="hover:text-white transition-colors">Browse Talent</button></li>
+                <li><button onClick={() => navigate('/auth')} className="hover:text-white transition-colors">Pricing</button></li>
+                <li><button onClick={() => navigate('/auth')} className="hover:text-white transition-colors">Case Studies</button></li>
               </ul>
             </div>
             <div>
               <h4 className="font-semibold text-white mb-3">For Talent</h4>
               <ul className="space-y-2 text-sm">
-                <li><a href="#" className="hover:text-white transition-colors">Join Platform</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Verification</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Resources</a></li>
+                <li><button onClick={() => navigate('/talent/join')} className="hover:text-white transition-colors">Join Platform</button></li>
+                <li><button onClick={() => navigate('/auth')} className="hover:text-white transition-colors">Verification</button></li>
+                <li><button onClick={() => navigate('/talent')} className="hover:text-white transition-colors">Resources</button></li>
               </ul>
             </div>
             <div>
               <h4 className="font-semibold text-white mb-3">Company</h4>
               <ul className="space-y-2 text-sm">
-                <li><a href="#" className="hover:text-white transition-colors">About Us</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Contact</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Privacy</a></li>
+                <li><button onClick={() => navigate('/auth')} className="hover:text-white transition-colors">About Us</button></li>
+                <li><button onClick={() => navigate('/auth')} className="hover:text-white transition-colors">Contact</button></li>
+                <li><button onClick={() => navigate('/auth')} className="hover:text-white transition-colors">Privacy</button></li>
               </ul>
             </div>
           </div>
@@ -300,7 +282,9 @@ function App() {
         <BookingModal
           celebrity={selectedCelebrity.celebrity}
           rateCards={selectedCelebrity.rateCards}
+          selectedRateCard={selectedCelebrity.selectedRateCard}
           onClose={() => setSelectedCelebrity(null)}
+          currency={selectedCurrency}
         />
       )}
     </div>

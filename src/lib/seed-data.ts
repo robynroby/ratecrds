@@ -32,7 +32,9 @@ export async function seedDatabase() {
       avatar_url: 'https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?auto=compress&cs=tinysrgb&w=400',
       category_id: categoryMap['Music'],
       verified: true,
-      followers: 8500000,
+      instagram_followers: 5200000,
+      tiktok_followers: 3300000,
+      followers: 5200000 + 3300000,
       engagement_rate: 12.5,
       trending_score: 95
     },
@@ -43,7 +45,9 @@ export async function seedDatabase() {
       avatar_url: 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=400',
       category_id: categoryMap['Sports'],
       verified: true,
-      followers: 6200000,
+      instagram_followers: 3800000,
+      tiktok_followers: 2400000,
+      followers: 3800000 + 2400000,
       engagement_rate: 9.8,
       trending_score: 88
     },
@@ -54,7 +58,9 @@ export async function seedDatabase() {
       avatar_url: 'https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=400',
       category_id: categoryMap['Acting'],
       verified: true,
-      followers: 12000000,
+      instagram_followers: 7200000,
+      tiktok_followers: 4800000,
+      followers: 7200000 + 4800000,
       engagement_rate: 15.2,
       trending_score: 92
     },
@@ -65,7 +71,9 @@ export async function seedDatabase() {
       avatar_url: 'https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=400',
       category_id: categoryMap['Fashion'],
       verified: true,
-      followers: 9800000,
+      instagram_followers: 6400000,
+      tiktok_followers: 3400000,
+      followers: 6400000 + 3400000,
       engagement_rate: 13.7,
       trending_score: 90
     },
@@ -76,7 +84,9 @@ export async function seedDatabase() {
       avatar_url: 'https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=400',
       category_id: categoryMap['Gaming'],
       verified: true,
-      followers: 4500000,
+      instagram_followers: 1500000,
+      tiktok_followers: 3000000,
+      followers: 1500000 + 3000000,
       engagement_rate: 18.3,
       trending_score: 85
     },
@@ -87,7 +97,9 @@ export async function seedDatabase() {
       avatar_url: 'https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=400',
       category_id: categoryMap['Music'],
       verified: true,
-      followers: 15000000,
+      instagram_followers: 9000000,
+      tiktok_followers: 6000000,
+      followers: 9000000 + 6000000,
       engagement_rate: 16.9,
       trending_score: 98
     }

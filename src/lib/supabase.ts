@@ -24,7 +24,9 @@ export interface Celebrity {
   avatar_url: string;
   category_id: string;
   verified: boolean;
-  followers: number;
+  followers: number; // legacy total; may be derived from platform-specific counts
+  instagram_followers?: number;
+  tiktok_followers?: number;
   engagement_rate: number;
   trending_score: number;
   created_at: string;

@@ -1,15 +1,18 @@
 import { useState } from 'react';
 import { X, BadgeCheck, Calendar, DollarSign, Clock } from 'lucide-react';
 import { Celebrity, RateCard, supabase } from '../lib/supabase';
+import { formatCurrency, SupportedCurrency } from '../lib/currency';
+import { Reviews } from './Reviews';
 
 interface BookingModalProps {
   celebrity: Celebrity;
   rateCards: RateCard[];
   selectedRateCard?: RateCard;
   onClose: () => void;
+  currency?: SupportedCurrency;
 }
 
-export function BookingModal({ celebrity, rateCards, selectedRateCard, onClose }: BookingModalProps) {
+export function BookingModal({ celebrity, rateCards, selectedRateCard, onClose, currency = 'USD' }: BookingModalProps) {
   const [selectedCard, setSelectedCard] = useState<RateCard | undefined>(selectedRateCard);
   const [formData, setFormData] = useState({
     client_name: '',
@@ -21,14 +24,7 @@ export function BookingModal({ celebrity, rateCards, selectedRateCard, onClose }
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
 
-  const formatPrice = (price: number) => {
-    return new Intl.NumberFormat('en-US', {
-      style: 'currency',
-      currency: 'USD',
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).format(price);
-  };
+  const formatPrice = (price: number) => formatCurrency(price, currency);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -125,6 +121,10 @@ export function BookingModal({ celebrity, rateCards, selectedRateCard, onClose }
                       </div>
                     </button>
                   ))}
+                </div>
+
+                <div className="mt-6">
+                  <Reviews celebrityId={celebrity.id} />
                 </div>
               </div>
 
