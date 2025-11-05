@@ -24,6 +24,7 @@ export function AuthPage() {
   if (checking) {
     return (
       <div className="min-h-screen flex items-center justify-center">Checking session...</div>
+      // some few changes have occurreed in this file 
     );
   }
 

@@ -24,6 +24,7 @@ export function Protected({ children }: { children: React.ReactNode }) {
 
   if (!authorized) {
     return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+    // also some changes for this file have ocurred
   }
 
   return <>{children}</>;
