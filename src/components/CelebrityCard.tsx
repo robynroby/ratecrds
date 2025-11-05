@@ -122,7 +122,7 @@ export function CelebrityCard({ celebrity, rateCards, onBookNow, currency = 'USD
             className="w-full bg-white border border-gray-200 text-gray-900 font-semibold py-3 px-6 rounded-lg hover:bg-gray-50"
           >
             <span className="inline-flex items-center gap-2 justify-center">
-              <FileText size={18} /> Media Kit
+              <FileText size={18} /> Media Kitten
             </span>
           </button>
         </div>
